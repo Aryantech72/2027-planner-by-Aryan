@@ -1,0 +1,12 @@
+
+{
+    "name": "2027 Planner",
+    "short_name": "2027 Planner",
+    "description": "Your personal productivity system",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#0b0d10",
+    "theme_color": "#0b0d10",
+    "orientation": "portrait"
+}
+

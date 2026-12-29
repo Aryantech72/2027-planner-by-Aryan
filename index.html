@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d10">
+    <title>2027 Planner</title>
+    <link rel="stylesheet" href="style.css?v=14">
+</head>
+<body>
+<div class="app">
+    <header class="topbar">
+        <h1>2027<span>.</span></h1>
+        <p>YOUR YEAR. YOUR SYSTEM.</p>
+    </header>
+
+    <main>
+            <section class="dashboard" id="home-section">
+            <p class="subtitle">YOUR DASHBOARD</p>
+            <h2>Make it count.</h2>
+            <p id="today-date"></p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="task-count">0/0</h3>
+                    <p>Tasks completed</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="habit-count">0</h3>
+                    <p>Habits completed</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Today's priorities</h3>
+                <form id="task-form">
+                    <input id="task-input" type="text"
+                    placeholder="Enter a new task..." required>
+                    <button type="submit">+ Add task</button>
+                </form>
+                <div id="task-list"></div>
+            </div>
+
+        </section>
+        <!-- ===== DAILY FOCUS SYSTEM ===== -->
+<section class="daily-focus-section" id="focus-section">
+
+            <p class="subtitle">YOUR DAILY MISSION</p>
+            <h2>Daily Focus</h2>
+            <p class="focus-description">
+                Three priorities. One productive day.
+            </p>
+
+            <div class="focus-card">
+
+                <div class="focus-heading">
+                    <h3>Today's Top 3</h3>
+                    <span id="focus-count">0/3</span>
+                </div>
+
+                <div class="focus-progress-track">
+                    <div id="focus-progress-bar"></div>
+                </div>
+
+                <p id="focus-progress-text">
+                    Your mission starts here.
+                </p>
+
+                <form id="focus-form">
+                    <input
+                        type="text"
+                        id="focus-input"
+                        placeholder="Add your main priority..."
+                        maxlength="70"
+                        required
+                    >
+                    <button type="submit">+ Add Priority</button>
+                </form>
+
+                <div id="focus-list"></div>
+
+            </div>
+
+        </section>
+
+        <!-- ===== END DAILY FOCUS ===== -->
+        
+<section class="habit-section" id="habits-section">
+            <div class="section">
+                <p class="subtitle">BUILD CONSISTENCY</p>
+                <h2>Habit Tracker</h2>
+
+                <div class="habit-progress">
+                    <div class="habit-progress-info">
+                        <span>Today's progress</span>
+                        <strong id="habit-percentage">0%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div id="habit-progress-bar"></div>
+                    </div>
+                </div>
+
+                <form id="habit-form">
+                    <input
+                        id="habit-input"
+                        type="text"
+                        placeholder="Enter a new habit..."
+                        required
+                    >
+                    <button type="submit">+ Add habit</button>
+                </form>
+
+                <div id="habit-list"></div>
+            </div>
+        </section>
+
+<section class="calendar-section" id="calendar-section">
+            <div class="section">
+                <p class="subtitle">YOUR SCHEDULE</p>
+                <h2>Calendar</h2>
+
+                <div class="calendar-header">
+                    <button id="prev-month" type="button">←</button>
+                    <h3 id="calendar-month">January 2027</h3>
+                    <button id="next-month" type="button">→</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar-grid">
+                </div>
+
+                <div class="selected-date">
+                    <h3 id="selected-date">Select a date</h3>
+                    <div id="calendar-tasks"></div>
+                </div>
+            </div>
+        </section>
+
+<section class="goals-section" id="goals-section">
+            <div class="section">
+                <p class="subtitle">YOUR FUTURE</p>
+                <h2>Goals Tracker</h2>
+ 
+                <div class="goals-progress">
+                    <div class="goals-progress-info">
+                        <span>Overall progress</span>
+                        <strong id="goals-percentage">0%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div id="goals-progress-bar"></div>
+                    </div>
+                </div>
+
+                <form id="goal-form">
+                    <input
+                        id="goal-input"
+                        type="text"
+                        placeholder="Enter your goal..."
+                        required
+                    >
+                    <input
+                        id="goal-date"
+                        type="date"
+                    >
+                    <button type="submit">+ Add goal</button>
+                </form>
+
+                <div id="goal-list"></div>
+            </div>
+                </section>
+        <!-- JOURNAL SECTION -->
+
+<section class="journal-section" id="journal-section">
+            <div class="section">
+
+                <p class="subtitle">YOUR PERSONAL SPACE</p>
+                <h2>My Journal</h2>
+
+                <form id="journal-form">
+
+                    <label for="journal-date">Date</label>
+                    <input type="date" id="journal-date" required>
+
+                    <label for="journal-mood">Today's Mood</label>
+<select id="journal-mood" required>
+    <option value="">✨ Choose your mood</option>
+    <option value="🤩 Amazing">🤩 Amazing</option>
+    <option value="😄 Happy">😄 Happy</option>
+    <option value="😌 Peaceful">😌 Peaceful</option>
+    <option value="😎 Confident">😎 Confident</option>
+    <option value="🙂 Good">🙂 Good</option>
+    <option value="😐 Normal">😐 Normal</option>
+    <option value="🥱 Tired">🥱 Tired</option>
+    <option value="😔 Sad">😔 Sad</option>
+    <option value="😤 Frustrated">😤 Frustrated</option>
+</select>
+
+                    <label for="journal-achievement">
+                        Today's Achievement
+                    </label>
+                    <textarea
+                        id="journal-achievement"
+                        placeholder="What did you accomplish today?"
+                    ></textarea>
+
+                    <label for="journal-learning">
+                        What I Learned
+                    </label>
+                    <textarea
+                        id="journal-learning"
+                        placeholder="What did you learn today?"
+                    ></textarea>
+
+                    <label for="journal-reflection">
+                        Daily Reflection
+                    </label>
+                    <textarea
+                        id="journal-reflection"
+                        placeholder="Write your thoughts..."
+                        required
+                    ></textarea>
+
+                    <button type="submit">Save Journal Entry</button>
+
+                </form>
+
+                <h3>Previous Entries</h3>
+                <div id="journal-list"></div>
+
+        </section>
+
+<!-- ===== PREMIUM GROWTH DASHBOARD ===== -->
+<section class="statistics-section" id="statistics-section">
+    <div class="section">
+
+        <div class="dashboard-header">
+            <p class="subtitle">YOUR PERFORMANCE</p>
+            <h2>Growth Dashboard</h2>
+            <p class="stats-description">
+                Small progress. Big results.
+            </p>
+        </div>
+
+        <!-- WATER TRACKER -->
+        <div class="water-card">
+            <div class="water-heading">
+                <div>
+                    <p class="water-eyebrow">HYDRATION SYSTEM</p>
+                    <h3>Water Tracker</h3>
+                </div>
+                <span class="water-target">DAILY GOAL · 2.5 L</span>
+            </div>
+
+            <div class="water-display">
+                <div class="water-glass">
+                    <div class="glass-shine"></div>
+                    <div class="glass-bubbles">
+                        <i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="water-liquid" id="water-fill">
+                        <div class="water-wave"></div>
+                    </div>
+                    <div class="glass-base"></div>
+                </div>
+
+                <div class="water-details">
+                    <p class="water-label">TODAY'S INTAKE</p>
+                    <h2 id="water-current">0.00 L</h2>
+
+                    <div class="water-progress-track">
+                        <div class="water-progress-fill" id="water-progress"></div>
+                    </div>
+
+                    <span id="water-percentage">0%</span>
+                    <p id="water-message">Start your hydration journey.</p>
+                </div>
+            </div>
+
+            <div class="water-buttons">
+                <button type="button" data-water="0.25">+ 250 ml</button>
+                <button type="button" data-water="0.5">+ 500 ml</button>
+                <button type="button" data-water="1">+ 1 L</button>
+                <button type="button" id="water-undo">↶ Undo</button>
+            </div>
+        </div>
+
+        <!-- GROWTH GRAPH -->
+        <div class="growth-card">
+            <div class="growth-heading">
+                <div>
+                    <p class="growth-eyebrow">PERFORMANCE ANALYTICS</p>
+                    <h3>Growth Trends</h3>
+                    <span class="growth-subtitle">
+                        Your consistency, visualised.
+                    </span>
+                </div>
+
+                <select id="growth-period">
+                    <option value="7">7 Days</option>
+                    <option value="30">30 Days</option>
+                </select>
+            </div>
+
+            <div class="growth-chart-container">
+                <div id="growth-chart"></div>
+            </div>
+
+            <p id="growth-summary">
+                Your activity history will appear here.
+            </p>
+        </div>
+
+        <!-- PROGRESS OVERVIEW -->
+        <div class="growth-metrics">
+            <div class="growth-metric">
+                <span>📋</span>
+                <h3 id="growth-tasks">0%</h3>
+                <p>Task completion</p>
+            </div>
+
+            <div class="growth-metric">
+                <span>🔥</span>
+                <h3 id="growth-habits">0%</h3>
+                <p>Habit consistency</p>
+            </div>
+
+            <div class="growth-metric">
+                <span>🎯</span>
+                <h3 id="growth-goals">0%</h3>
+                <p>Goals completed</p>
+            </div>
+
+            <div class="growth-metric">
+                <span>📖</span>
+                <h3 id="growth-journal">0</h3>
+                <p>Journal entries</p>
+            </div>
+        </div>
+        <!-- ADVANCED ANALYTICS OVERVIEW -->
+
+        <div class="advanced-analytics">
+
+            <div class="analytics-heading">
+                <p class="growth-eyebrow">YOUR PROGRESS</p>
+                <h3>Analytics Overview</h3>
+                <span>Your progress, measured.</span>
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="analytics-card">
+                    <span>✓</span>
+                    <h3 id="analytics-tasks-done">0</h3>
+                    <p>Tasks completed</p>
+                </div>
+
+                <div class="analytics-card">
+                    <span>◆</span>
+                    <h3 id="analytics-habits-done">0</h3>
+                    <p>Habits today</p>
+                </div>
+
+                <div class="analytics-card">
+                    <span>★</span>
+                    <h3 id="analytics-goals-done">0</h3>
+                    <p>Goals achieved</p>
+                </div>
+
+                <div class="analytics-card">
+                    <span>◷</span>
+                    <h3 id="analytics-active-days">0</h3>
+                    <p>Recorded days</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- END ADVANCED ANALYTICS -->
+        <!-- ACTIVITY HEATMAP -->
+        <div class="heatmap-card">
+            <div class="heatmap-heading">
+                <div>
+                    <p class="growth-eyebrow">CONSISTENCY TRACKER</p>
+                    <h3>Activity Heatmap</h3>
+                </div>
+                <span>LAST 30 DAYS</span>
+            </div>
+
+            <div id="activity-heatmap"></div>
+
+            <div class="heatmap-legend">
+                <span>Less</span>
+                <i></i><i></i><i></i><i></i>
+                <span>More</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- CREATOR SIGNATURE -->
+<footer class="creator-footer">
+    <div class="creator-line"></div>
+
+    <p class="creator-label">PROJECT 2027</p>
+
+    <h3>Crafted by <span>Aryan.</span></h3>
+
+    <p class="creator-description">
+        Designed · Developed · Built with passion
+    </p>
+
+    <p class="creator-copyright">
+        © 2027 Aryan. All rights reserved.
+    </p>
+</footer>
+<!-- END CREATOR SIGNATURE -->
+    </main>
+
+<nav class="navigation" id="main-navigation">
+
+    <button type="button" class="nav-item active" data-target="home-section">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+    </button>
+
+    <button type="button" class="nav-item" data-target="calendar-section">
+        <span class="nav-icon">▦</span>
+        <span>Calendar</span>
+    </button>
+
+    <button type="button" class="nav-item" data-target="home-section">
+        <span class="nav-icon">✓</span>
+        <span>Tasks</span>
+    </button>
+
+    <button type="button" class="nav-item" data-target="goals-section">
+        <span class="nav-icon">◎</span>
+        <span>Goals</span>
+    </button>
+
+<button type="button" class="nav-item" id="more-nav">
+        <span class="nav-icon">•••</span>
+        <span>More</span>
+    </button>
+<div class="nav-more-menu" id="nav-more-menu" hidden>
+
+    <button type="button" data-target="focus-section">
+        Daily Focus
+    </button>
+
+    <button type="button" data-target="habits-section">
+        Habit Tracker
+    </button>
+
+    <button type="button" data-target="journal-section">
+        Journal
+    </button>
+
+    <button type="button" data-target="statistics-section">
+        Statistics
+    </button>
+
+</div>
+</nav>
+</div>
+<script src="app.js?v=4"></script>
+</body>
+</html>
+
+
